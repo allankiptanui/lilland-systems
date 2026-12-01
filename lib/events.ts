@@ -52,8 +52,8 @@ export function clearEvents() {
   try { localStorage.removeItem(KEY); } catch {}
 }
 
-export function saveRecord(kind: string, record: unknown) {
-  if (typeof window === 'undefined') return;
+export function saveRecord(kind: string, record: Record<string, unknown>) {
+    if (typeof window === 'undefined') return;
   try {
     const k = `lilland:${kind}`;
     const raw = localStorage.getItem(k);

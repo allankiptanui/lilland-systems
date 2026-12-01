@@ -7,11 +7,19 @@ import { site } from '@/lib/site';
 export default function ContactPage() {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', business: '', service: '', message: '' });
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
 
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    console.log('Contact form submission', form);
+  async function submit(e: FormEvent<HTMLFormElement>) {
+  e.preventDefault(); setLoading(true); setError('');
+  try {
+    const res = await fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form)
+    });
+    if (!res.ok) throw new Error();
     setSent(true);
+  } catch { setError('Could not send. Please WhatsApp us instead.'); }
+  finally { setLoading(false); }
   }
 
   return (
@@ -106,7 +114,8 @@ export default function ContactPage() {
                     className="mt-1 w-full rounded-xl border border-savanna/20 bg-bone/60 px-4 py-2.5 text-sm focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/20"
                   />
                 </div>
-                <button type="submit" className="btn-primary w-full">Send message</button>
+                <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Sending…' : 'Send message'}</button>
+{error && <p role="alert" className="text-center text-xs text-red-600">{error}</p>}
                 <p className="text-center text-[10px] text-stone">Demo form — no data is stored or sent.</p>
               </form>
             )}

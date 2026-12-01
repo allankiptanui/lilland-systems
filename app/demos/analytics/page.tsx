@@ -58,14 +58,15 @@ export default function AnalyticsPage() {
   }, [filtered]);
 
   const funnel = useMemo(() => {
-    const views = filtered.filter((e) => e.type === 'view').length;
-    const clicks = filtered.filter((e) => ['book_click', 'quote_click', 'add_to_cart', 'reservation'].includes(e.type)).length;
-    const conversions = filtered.filter((e) => ['booking', 'order', 'quote'].includes(e.type)).length;
-    const revenue = filtered
-      .filter((e) => e.type === 'order' || e.type === 'booking' || e.type === 'quote')
-      .reduce((sum, e) => sum + Number(e.meta?.total ?? e.meta?.estimate ?? 0), 0);
-    return { views, clicks, conversions, revenue, conversionRate: views > 0 ? (conversions / views) * 100 : 0 };
-  }, [filtered]);
+  const count = (types: string[]) => filtered.filter((e) => types.includes(e.type)).length;
+  const views = count(['view']);
+  const clicks = count(['add_to_cart', 'book_click', 'quote_click']);
+  const conversions = count(['booking', 'order', 'quote', 'reservation']);
+  const sum = (type: string, key: string) =>
+    filtered.filter((e) => e.type === type).reduce((s, e) => s + Number(e.meta?.[key] ?? 0), 0);
+  return { views, clicks, conversions, revenue: sum('order', 'total'), pipeline: sum('quote', 'estimate'),
+           conversionRate: views > 0 ? Math.min(100, (conversions / views) * 100) : 0 };
+}, [filtered]);
 
   const topServices = useMemo(() => {
     const map: Record<string, number> = {};
@@ -162,8 +163,7 @@ export default function AnalyticsPage() {
         <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Kpi icon={TrendingUp} label="Total events" value={filtered.length.toLocaleString()} sub={`Last ${rangeDays} days`} />
           <Kpi icon={ShoppingBag} label="Conversions" value={funnel.conversions.toLocaleString()} sub={`${funnel.conversionRate.toFixed(1)}% rate`} />
-          <Kpi icon={Users} label="Tracked value" value={`KES ${funnel.revenue.toLocaleString()}`} sub="Bookings + orders + quotes" />
-          <Kpi icon={MessageSquare} label="Chat messages" value={(byType.chat_message || 0).toLocaleString()} sub={`${byType.chat_open || 0} conversations`} />
+          <Kpi icon={Users} label="Order revenue" value={`KES ${funnel.revenue.toLocaleString()}`} sub={`Quote pipeline: KES ${funnel.pipeline.toLocaleString()}`} />          <Kpi icon={MessageSquare} label="Chat messages" value={(byType.chat_message || 0).toLocaleString()} sub={`${byType.chat_open || 0} conversations`} />
         </div>
 
         {/* Charts */}
@@ -173,7 +173,7 @@ export default function AnalyticsPage() {
             <div className="mt-4 space-y-3">
               {(Object.keys(byBusiness) as DemoSlug[]).map((b) => {
                 const max = Math.max(...Object.values(byBusiness), 1);
-                const pct = (byBusiness[b] / max) * 100;
+                const pct = Math.min(100, (byBusiness[b] / max) * 100);
                 return (
                   <div key={b}>
                     <div className="flex justify-between text-xs">

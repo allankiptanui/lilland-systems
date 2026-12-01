@@ -7,23 +7,7 @@ import { track, saveRecord } from '@/lib/events';
 
 const cfg = businessConfigs.cleaning;
 
-const services = [
-  { id: 'regular', name: 'Regular Home Clean', base: 2500, perRoom: 700 },
-  { id: 'deep', name: 'Deep Clean', base: 6500, perRoom: 1400 },
-  { id: 'office', name: 'Office Clean', base: 4500, perRoom: 900 },
-  { id: 'moveout', name: 'Move-In / Move-Out', base: 7500, perRoom: 1200 },
-  { id: 'airbnb', name: 'Airbnb Turnover', base: 3000, perRoom: 500 },
-  { id: 'carpet', name: 'Carpet & Upholstery', base: 3500, perRoom: 800 }
-];
-
-const propertyTypes = [
-  { id: 'bedsitter', label: 'Bedsitter', mult: 0.7 },
-  { id: '1br', label: '1 Bedroom', mult: 1 },
-  { id: '2br', label: '2 Bedroom', mult: 1.4 },
-  { id: '3br', label: '3 Bedroom', mult: 1.8 },
-  { id: 'office-s', label: 'Small Office', mult: 1.2 },
-  { id: 'office-l', label: 'Large Office', mult: 2.2 }
-] as const;
+import { cleaningServices as services, propertyTypes, quote, type PropertyId, type Frequency } from '@/lib/pricing';
 
 export default function CleaningPage() {
   const [service, setService] = useState(services[0]);
@@ -38,9 +22,7 @@ export default function CleaningPage() {
   useEffect(() => { track({ demo: 'cleaning', type: 'view', meta: { page: 'home' } }); }, []);
 
   const prop = propertyTypes.find((p) => p.id === property)!;
-  let estimate = Math.round((service.base + (prop.mult - 1) * service.perRoom * 2) / 100) * 100;
-  if (frequency === 'weekly') estimate = Math.round(estimate * 0.85 / 100) * 100;
-  if (frequency === 'monthly') estimate = Math.round(estimate * 0.92 / 100) * 100;
+  const estimate = quote(service, prop, frequency);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();

@@ -116,36 +116,51 @@ export const businessConfigs: Record<BusinessSlug, BusinessConfig> = {
   }
 };
 
-export function matchFaq(slug: BusinessSlug, message: string): string {
-  const config = businessConfigs[slug];
-  const m = message.toLowerCase().trim();
-  if (!m) return 'How can I help you today?';
+const FALLBACK = (c: BusinessConfig) =>
+  `I want to be accurate. Could you rephrase that, or WhatsApp us on ${c.phone}? A team member will help right away.`;
 
-  let best = { score: 0, a: '' };
-  for (const faq of config.faqs) {
-    const q = faq.q.toLowerCase();
-    let score = 0;
-    for (const word of q.split(/\W+/).filter(w => w.length > 3)) {
-      if (m.includes(word)) score++;
-    }
-    if (score > best.score) best = { score, a: faq.a };
-  }
-  if (best.score > 0) return best.a;
+const STOP = new Set(['what','when','where','which','your','you','does','this','that','have','with','about','there','from','will','would','could','should','much','many','the','and','for','are','can','how','who','why','any','our','its','is','do','a','an','i','of','to','on','in','it']);
+const words = (s: string) => s.toLowerCase().split(/\W+/).filter((w) => w.length > 2 && !STOP.has(w));
 
-  for (const svc of config.services) {
-    if (m.includes(svc.name.toLowerCase().split(' ')[0])) {
-      return `${svc.name} — ${svc.price}. ${svc.desc}`;
+// [message pattern, FAQ-question pattern]: routes common intents to the matching FAQ
+const INTENTS: [RegExp, RegExp][] = [
+  [/\b(hours?|open|opening|close|closing)\b/, /hours/],
+  [/\b(where|location|address|directions)\b/, /located|where/],
+  [/\b(book|appointment|reserve|reservation|table)\b/, /book|reserve/],
+  [/\b(pay|payment|payments|m-?pesa|card|cash)\b/, /pay|m-pesa|card/],
+  [/\bdeliver\w*\b/, /deliver/],
+  [/\b(areas?|cover|neighbou?rhoods?)\b/, /areas/]
+];
+
+function overlap(m: string[], q: string) {
+  const qw = new Set(words(q));
+  return m.filter((w) => qw.has(w)).length;
+}
+
+export function matchFaq(slug: string, message: unknown): string {
+  if (!Object.prototype.hasOwnProperty.call(businessConfigs, slug)) return 'Sorry, I can\'t help with that.';
+  const c = businessConfigs[slug as BusinessSlug];
+  if (typeof message !== 'string' || !message.trim()) return 'How can I help you today?';
+  const text = message.toLowerCase();
+  const mw = words(text);
+
+  for (const [msgRe, faqRe] of INTENTS) {
+    if (msgRe.test(text)) {
+      const f = c.faqs.find((x) => faqRe.test(x.q.toLowerCase()));
+      if (f) return f.a;
     }
   }
-  if (m.includes('price') || m.includes('cost') || m.includes('how much')) {
-    const top = config.services.slice(0, 3).map(s => `${s.name} (${s.price})`).join(', ');
+  const scored = c.faqs.map((f) => ({ f, s: overlap(mw, f.q) })).sort((a, b) => b.s - a.s);
+  if (scored[0] && scored[0].s >= 2) return scored[0].f.a;
+
+  const svc = c.services.find((s) => words(s.name).some((w) => text.includes(w)));
+  if (svc) return `${svc.name}: ${svc.price}. ${svc.desc}`;
+
+  if (/\b(price|prices|cost|how much|fee|rates?)\b/.test(text)) {
+    const top = c.services.slice(0, 3).map((s) => `${s.name} (${s.price})`).join(', ');
     return `Our most popular services are: ${top}. See the full price list on this page.`;
   }
-  if (m.includes('book') || m.includes('appointment') || m.includes('reserv')) {
-    return `You can book using the form on this page, or WhatsApp us directly on ${config.phone}.`;
-  }
-  if (m.includes('hours') || m.includes('open')) return config.hours;
-  if (m.includes('where') || m.includes('location') || m.includes('address')) return config.address;
-
-  return `I want to be accurate — could you rephrase that, or WhatsApp us on ${config.phone}? A team member will help right away.`;
+  if (/\b(services?|offer|menu)\b/.test(text)) return `We offer: ${c.services.map((s) => s.name).join(', ')}.`;
+  if (scored[0] && scored[0].s >= 1) return scored[0].f.a;
+  return FALLBACK(c);
 }

@@ -5,7 +5,7 @@ export const site = {
   description:
     'Websites, AI customer service, analytics, and automation for ambitious small businesses — the digital infrastructure big companies take for granted.',
   email: 'hello@lilland.systems',
-  whatsapp: '254700000000',
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '254712510424',
   location: 'Nairobi, Kenya',
   socials: {
     instagram: 'https://instagram.com/lilland.systems',
