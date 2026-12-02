@@ -97,11 +97,10 @@ export default function AnalyticsPage() {
 
   function exportCsv() {
     const header = 'id,demo,type,meta,ts_iso\n';
-    const rows = filtered.map((e) =>
-      [e.id, e.demo, e.type, JSON.stringify(e.meta ?? {}).replace(/"/g, '""'), new Date(e.ts).toISOString()]
-        .map((v) => `"${String(v).replace(/"/g, '""')}"`)
-        .join(',')
-    ).join('\n');
+    const cell = (v: unknown) => { const s = String(v); return `"${(/^[=+\-@]/.test(s) ? "'" + s : s).replace(/"/g, '""')}"`; };
+    const rows = filtered
+      .map((e) => [e.id, e.demo, e.type, JSON.stringify(e.meta ?? {}), new Date(e.ts).toISOString()].map(cell).join(','))
+      .join('\n');
     const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

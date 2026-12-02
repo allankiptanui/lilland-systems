@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { ArrowUpRight, Menu, Settings as SettingsIcon, X } from 'lucide-react';
 import { nav, site } from '@/lib/site';
+import { AuthButton } from '@/components/auth-button';
 import { useSettings } from '@/components/settings-provider';
 
 export function SiteHeader() {
@@ -50,6 +51,7 @@ export function SiteHeader() {
             >
               <SettingsIcon size={18} />
             </Link>
+            <AuthButton />
             <Link href="/contact" className="btn-primary !py-2.5 !px-5">Start a project</Link>
           </div>
 

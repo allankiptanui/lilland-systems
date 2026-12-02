@@ -47,26 +47,26 @@ export default function SalonPage() {
   }
 
   return (
-    <main className="bg-bone pb-24">
-      <section className="relative overflow-hidden border-b border-[#8B5E3C]/15 bg-[#F6EFE7]">
+    <main className="bg-paper pb-24">
+      <section className="relative overflow-hidden border-b border-brand/15 bg-paper">
         <div className="mx-auto grid max-w-content gap-8 px-5 py-12 sm:px-6 md:grid-cols-12 md:py-20">
           <div className="md:col-span-7">
-            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B5E3C]">Lilland Salon · Nairobi CBD</p>
-            <h1 className="mt-4 font-display text-display-lg text-[#2B1D14] sm:text-display-xl">
-              Sharp cuts. <em className="italic text-[#8B5E3C]">Soft finishes.</em>
+            <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand">Lilland Salon · Nairobi CBD</p>
+            <h1 className="mt-4 font-display text-display-lg text-ink sm:text-display-xl">
+              Sharp cuts. <em className="italic text-brand">Soft finishes.</em>
             </h1>
-            <p className="mt-4 max-w-lg text-base text-[#2B1D14]/70 sm:text-lg">
+            <p className="mt-4 max-w-lg text-base text-ink/70 sm:text-lg">
               A premium salon and barbershop on Kimathi Street. Book your stylist, pick a slot, and we&apos;ll have the chair ready.
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              <a href="#book" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#2B1D14] px-5 py-3 text-sm font-medium text-[#F6EFE7] hover:bg-[#8B5E3C]">
+              <a href="#book" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper hover:bg-brand">
                 <Calendar size={16} /> Book now
               </a>
-              <a href={`https://wa.me/${cfg.whatsapp}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#2B1D14]/20 px-5 py-3 text-sm font-medium text-[#2B1D14] hover:bg-[#2B1D14] hover:text-[#F6EFE7]">
+              <a href={`https://wa.me/${cfg.whatsapp}`} className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 py-3 text-sm font-medium text-ink hover:bg-ink hover:text-paper">
                 <Phone size={16} /> WhatsApp
               </a>
             </div>
-            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-[#2B1D14]/70">
+            <div className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ink/70">
               <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> {cfg.address}</span>
               <span className="inline-flex items-center gap-1.5"><Clock size={14} /> {cfg.hours}</span>
             </div>
@@ -87,48 +87,48 @@ export default function SalonPage() {
       </section>
 
       <section className="mx-auto max-w-content px-5 py-14 sm:px-6 md:py-20">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B5E3C]">Services</p>
-        <h2 className="mt-2 font-display text-3xl text-[#2B1D14] sm:text-4xl">The full menu.</h2>
+        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand">Services</p>
+        <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">The full menu.</h2>
         <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {cfg.services.map((s) => (
-            <div key={s.name} className="rounded-2xl border border-[#8B5E3C]/15 bg-white/60 p-5 transition hover:-translate-y-0.5 hover:border-[#8B5E3C]/40">
+            <div key={s.name} className="rounded-2xl border border-brand/15 bg-surface/60 p-5 transition hover:-translate-y-0.5 hover:border-brand/40">
               <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-lg font-semibold text-[#2B1D14]">{s.name}</h3>
-                <span className="whitespace-nowrap font-mono text-sm text-[#8B5E3C]">{s.price}</span>
+                <h3 className="font-display text-lg font-semibold text-ink">{s.name}</h3>
+                <span className="whitespace-nowrap font-mono text-sm text-brand">{s.price}</span>
               </div>
-              <p className="mt-2 text-sm text-[#2B1D14]/60">{s.desc}</p>
+              <p className="mt-2 text-sm text-ink/60">{s.desc}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="border-t border-[#8B5E3C]/15 bg-[#F6EFE7]/60">
+      <section className="border-t border-brand/15 bg-paper/60">
         <div className="mx-auto max-w-content px-5 py-14 sm:px-6 md:py-20">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B5E3C]">Team</p>
-          <h2 className="mt-2 font-display text-3xl text-[#2B1D14] sm:text-4xl">Pick your stylist.</h2>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand">Team</p>
+          <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Pick your stylist.</h2>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 md:grid-cols-4">
             {stylists.map((s) => (
-              <div key={s.name} className="rounded-2xl border border-[#8B5E3C]/15 bg-white/60 p-5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#8B5E3C]/10 text-[#8B5E3C]">
+              <div key={s.name} className="rounded-2xl border border-brand/15 bg-surface/60 p-5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand/10 text-brand">
                   <User size={18} />
                 </div>
-                <p className="mt-3 font-display text-lg font-semibold text-[#2B1D14]">{s.name}</p>
-                <p className="text-xs text-[#2B1D14]/60">{s.role}</p>
-                <p className="mt-2 inline-flex items-center gap-1 text-xs text-[#8B5E3C]"><Sparkles size={12} /> {s.specialty}</p>
+                <p className="mt-3 font-display text-lg font-semibold text-ink">{s.name}</p>
+                <p className="text-xs text-ink/60">{s.role}</p>
+                <p className="mt-2 inline-flex items-center gap-1 text-xs text-brand"><Sparkles size={12} /> {s.specialty}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="book" className="scroll-mt-20 border-t border-[#8B5E3C]/15">
+      <section id="book" className="scroll-mt-20 border-t border-brand/15">
         <div className="mx-auto max-w-content px-5 py-14 sm:px-6 md:py-20">
           <div className="grid gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#8B5E3C]">Book</p>
-              <h2 className="mt-2 font-display text-3xl text-[#2B1D14] sm:text-4xl">Reserve your chair.</h2>
-              <p className="mt-3 text-sm text-[#2B1D14]/70">Pick a service, choose a stylist, and confirm your slot. We&apos;ll send a WhatsApp confirmation.</p>
-              <div className="mt-6 space-y-2 text-sm text-[#2B1D14]/70">
+              <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brand">Book</p>
+              <h2 className="mt-2 font-display text-3xl text-ink sm:text-4xl">Reserve your chair.</h2>
+              <p className="mt-3 text-sm text-ink/70">Pick a service, choose a stylist, and confirm your slot. We&apos;ll send a WhatsApp confirmation.</p>
+              <div className="mt-6 space-y-2 text-sm text-ink/70">
                 <p className="inline-flex items-center gap-2"><Phone size={14} /> {cfg.phone}</p>
                 <p className="inline-flex items-center gap-2"><MapPin size={14} /> {cfg.address}</p>
                 <p className="inline-flex items-center gap-2"><Clock size={14} /> {cfg.hours}</p>
@@ -136,43 +136,43 @@ export default function SalonPage() {
             </div>
 
             <div className="md:col-span-7">
-              <div className="rounded-3xl border border-[#8B5E3C]/15 bg-white/70 p-5 sm:p-7">
+              <div className="rounded-3xl border border-brand/15 bg-surface/70 p-5 sm:p-7">
                 {done ? (
                   <div className="text-center">
-                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#8B5E3C]/15 text-[#8B5E3C]">
+                    <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand/15 text-brand">
                       <Check size={26} />
                     </div>
-                    <h3 className="mt-4 font-display text-2xl text-[#2B1D14]">Booking confirmed.</h3>
-                    <p className="mt-2 text-sm text-[#2B1D14]/70">
+                    <h3 className="mt-4 font-display text-2xl text-ink">Booking confirmed.</h3>
+                    <p className="mt-2 text-sm text-ink/70">
                       {service} with {stylist} on {date} at {time}.
                     </p>
-                    <p className="mt-1 text-xs text-[#2B1D14]/50">Demo confirmation — no real booking was made.</p>
-                    <button onClick={reset} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-[#2B1D14]/20 px-5 py-2.5 text-sm font-medium text-[#2B1D14] hover:bg-[#2B1D14] hover:text-[#F6EFE7]">
+                    <p className="mt-1 text-xs text-ink/50">Demo confirmation — no real booking was made.</p>
+                    <button onClick={reset} className="mt-6 inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 px-5 py-2.5 text-sm font-medium text-ink hover:bg-ink hover:text-paper">
                       Book another
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={submit} className="space-y-4">
                     <div>
-                      <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Service</label>
-                      <select value={service} onChange={(e) => setService(e.target.value)} className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none">
+                      <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Service</label>
+                      <select value={service} onChange={(e) => setService(e.target.value)} className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none">
                         {cfg.services.map((s) => <option key={s.name}>{s.name}</option>)}
                       </select>
                     </div>
                     <div>
-                      <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Stylist</label>
-                      <select value={stylist} onChange={(e) => setStylist(e.target.value)} className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none">
+                      <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Stylist</label>
+                      <select value={stylist} onChange={(e) => setStylist(e.target.value)} className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none">
                         {stylists.map((s) => <option key={s.name}>{s.name}</option>)}
                       </select>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Date</label>
-                        <input type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} required className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none" />
+                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Date</label>
+                        <input type="date" min={minDate} value={date} onChange={(e) => setDate(e.target.value)} required className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none" />
                       </div>
                       <div>
-                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Time</label>
-                        <select value={time} onChange={(e) => setTime(e.target.value)} required className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none">
+                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Time</label>
+                        <select value={time} onChange={(e) => setTime(e.target.value)} required className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none">
                           <option value="">Select…</option>
                           {times.map((t) => <option key={t}>{t}</option>)}
                         </select>
@@ -180,18 +180,18 @@ export default function SalonPage() {
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div>
-                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Your name</label>
-                        <input value={name} onChange={(e) => setName(e.target.value)} required className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none" />
+                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Your name</label>
+                        <input value={name} onChange={(e) => setName(e.target.value)} required className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none" />
                       </div>
                       <div>
-                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-[#2B1D14]/60">Phone</label>
-                        <input value={phone} onChange={(e) => setPhone(e.target.value)} required className="min-h-11 w-full rounded-xl border border-[#2B1D14]/15 bg-white px-3 text-sm focus:border-[#8B5E3C] focus:outline-none" />
+                        <label className="mb-1 block font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60">Phone</label>
+                        <input value={phone} onChange={(e) => setPhone(e.target.value)} required className="min-h-11 w-full rounded-xl border border-ink/15 bg-surface px-3 text-sm focus:border-brand focus:outline-none" />
                       </div>
                     </div>
-                    <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#2B1D14] text-sm font-medium text-[#F6EFE7] hover:bg-[#8B5E3C]">
+                    <button type="submit" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-sm font-medium text-paper hover:bg-brand">
                       Confirm booking
                     </button>
-                    <p className="text-center text-[10px] text-[#2B1D14]/50">Demo booking — no real reservation is made.</p>
+                    <p className="text-center text-[10px] text-ink/50">Demo booking — no real reservation is made.</p>
                   </form>
                 )}
               </div>

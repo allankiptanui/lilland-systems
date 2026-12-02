@@ -42,7 +42,7 @@ export function DemoShell({ children }: { children: React.ReactNode }) {
             {open && (
               <>
                 <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
-                <div className="absolute left-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-2xl border border-savanna/10 bg-bone shadow-xl">
+                <div data-demo={current?.slug} className="min-h-screen bg-paper text-ink">
                   {demos.map((d) => (
                     <Link
                       key={d.slug}

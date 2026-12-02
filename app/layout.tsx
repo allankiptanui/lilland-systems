@@ -1,8 +1,11 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Inter, JetBrains_Mono } from 'next/font/google';
+import { Instrument_Serif, Inter, JetBrains_Mono, Geist } from 'next/font/google';
 import './globals.css';
 import { SettingsProvider } from '@/components/settings-provider';
 import { ThemeScript } from '@/components/theme-script';
+import { cn } from "@/lib/utils";
+
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 const instrument = Instrument_Serif({
   subsets: ['latin'],
@@ -33,7 +36,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${instrument.variable} ${inter.variable} ${jetbrains.variable}`}>
+    <html lang="en" suppressHydrationWarning className={cn(instrument.variable, inter.variable, jetbrains.variable, "font-sans", geist.variable)}>
       <body>
         <ThemeScript />
         <SettingsProvider>{children}</SettingsProvider>

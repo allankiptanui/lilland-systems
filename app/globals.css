@@ -1,8 +1,47 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
+/* Load the legacy JS config (bone, savanna, gold, font-body, max-w-content...) */
+@config "../tailwind.config.ts";
+
+/* dark: variant follows every dark theme */
+@custom-variant dark (&:is([data-theme="midnight"] *, [data-theme="dark"] *, [data-theme="aurora"] *, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+/* =====================================================================
+   THEMES  (set with <html data-theme="savanna | midnight | aurora">)
+   Each theme is a set of RGB triplets, so opacity utilities keep working.
+   "light" and "dark" are kept as aliases of savanna and midnight.
+   ===================================================================== */
+
+/* 1. SAVANNA: warm bone paper, charcoal ink, gold accent (default / light) */
+:root,
+[data-theme="savanna"],
+[data-theme="light"] {
   --bone: 247 243 236;
   --savanna: 11 15 13;
   --gold: 232 179 74;
@@ -10,16 +49,45 @@
   --forest: 74 124 89;
   --stone: 133 126 112;
   --surface: 255 255 255;
+  --on-gold: 11 15 13;
+  --glow-a: 232 179 74;
+  --glow-b: 74 124 89;
+  --glow-strength: 0.1;
 }
 
+/* 2. MIDNIGHT: near-black green, warm ivory text, gold accent */
+[data-theme="midnight"],
 [data-theme="dark"] {
   --bone: 9 12 10;
   --savanna: 245 241 234;
+  --gold: 232 179 74;
+  --clay: 232 130 92;
+  --forest: 98 160 118;
   --stone: 168 163 152;
   --surface: 22 27 24;
+  --on-gold: 9 12 10;
+  --glow-a: 232 179 74;
+  --glow-b: 74 124 89;
+  --glow-strength: 0.07;
 }
 
-[data-accent="gold"]  { --gold: 232 179 74; }
+/* 3. AURORA: deep indigo night, lavender text, electric mint accent */
+[data-theme="aurora"] {
+  --bone: 11 10 26;
+  --savanna: 233 231 255;
+  --gold: 94 234 212;
+  --clay: 255 107 157;
+  --forest: 52 211 153;
+  --stone: 156 153 196;
+  --surface: 24 22 51;
+  --on-gold: 11 10 26;
+  --glow-a: 94 234 212;
+  --glow-b: 139 92 246;
+  --glow-strength: 0.2;
+}
+
+/* Optional accent overrides from the settings panel.
+   "gold" is intentionally absent so each theme keeps its own accent. */
 [data-accent="sage"]  { --gold: 74 124 89; }
 [data-accent="ember"] { --gold: 217 108 63; }
 [data-accent="ocean"] { --gold: 58 118 214; }
@@ -37,18 +105,63 @@
   scroll-behavior: auto !important;
 }
 
+/* ===== shadcn tokens, mapped onto the active theme ===== */
+:root {
+  --background: rgb(var(--bone));
+  --foreground: rgb(var(--savanna));
+  --card: rgb(var(--surface));
+  --card-foreground: rgb(var(--savanna));
+  --popover: rgb(var(--surface));
+  --popover-foreground: rgb(var(--savanna));
+  --primary: rgb(var(--savanna));
+  --primary-foreground: rgb(var(--bone));
+  --secondary: rgb(var(--savanna) / 0.06);
+  --secondary-foreground: rgb(var(--savanna));
+  --muted: rgb(var(--savanna) / 0.06);
+  --muted-foreground: rgb(var(--stone));
+  --accent: rgb(var(--gold) / 0.15);
+  --accent-foreground: rgb(var(--savanna));
+  --destructive: rgb(var(--clay));
+  --border: rgb(var(--savanna) / 0.12);
+  --input: rgb(var(--savanna) / 0.2);
+  --ring: rgb(var(--gold));
+  --chart-1: rgb(var(--gold));
+  --chart-2: rgb(var(--forest));
+  --chart-3: rgb(var(--clay));
+  --chart-4: rgb(var(--stone));
+  --chart-5: rgb(var(--savanna));
+  --radius: 0.625rem;
+  --sidebar: rgb(var(--surface));
+  --sidebar-foreground: rgb(var(--savanna));
+  --sidebar-primary: rgb(var(--savanna));
+  --sidebar-primary-foreground: rgb(var(--bone));
+  --sidebar-accent: rgb(var(--savanna) / 0.06);
+  --sidebar-accent-foreground: rgb(var(--savanna));
+  --sidebar-border: rgb(var(--savanna) / 0.12);
+  --sidebar-ring: rgb(var(--gold));
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scrollbar-gutter: stable;
+    @apply font-sans;
   }
   body {
-    @apply bg-bone text-savanna font-body antialiased;
+    @apply font-body antialiased bg-bone text-savanna;
+    /* soft ambient glow that changes with the theme */
+    background-image:
+      radial-gradient(60rem 40rem at 8% -8%, rgb(var(--glow-a) / var(--glow-strength)), transparent 60%),
+      radial-gradient(50rem 36rem at 100% 0%, rgb(var(--glow-b) / var(--glow-strength)), transparent 55%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
-  ::selection { @apply bg-gold/30 text-savanna; }
+  ::selection {
+    @apply bg-gold/30 text-savanna;
+  }
 
-  /* subtle film grain — adds tactility, hidden behind content */
+  /* subtle film grain: adds tactility, hidden behind content */
   body::after {
     content: "";
     position: fixed;
@@ -59,10 +172,17 @@
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
     mix-blend-mode: multiply;
   }
-  [data-theme="dark"] body::after { mix-blend-mode: screen; opacity: 0.06; }
+  :is([data-theme="midnight"], [data-theme="dark"], [data-theme="aurora"]) body::after {
+    mix-blend-mode: screen;
+    opacity: 0.06;
+  }
 
   @media (max-width: 767px) {
     html { -webkit-tap-highlight-color: transparent; }
+  }
+
+  * {
+    @apply border-border outline-ring/50;
   }
 }
 
@@ -74,7 +194,7 @@
     @apply font-mono text-[10px] uppercase tracking-[0.22em] text-stone sm:text-xs;
   }
   .btn-primary {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-savanna px-5 py-3 text-sm font-medium text-bone shadow-sm transition-all hover:bg-gold hover:text-savanna active:scale-[0.98] sm:px-6;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-savanna px-5 py-3 text-sm font-medium text-bone shadow-sm transition-all hover:bg-gold hover:text-[rgb(var(--on-gold))] active:scale-[0.98] sm:px-6;
   }
   .btn-secondary {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-savanna/20 px-5 py-3 text-sm font-medium text-savanna transition-all hover:border-savanna hover:bg-savanna hover:text-bone active:scale-[0.98] sm:px-6;
@@ -92,4 +212,72 @@
   .link-arrow {
     @apply inline-flex items-center gap-1 text-sm font-medium text-savanna transition-colors hover:text-gold;
   }
+}
+
+/* ===== Demo brand tokens: default to the site palette; each demo overrides ===== */
+:root {
+  --d-ink: var(--savanna);
+  --d-paper: var(--bone);
+  --d-brand: var(--gold);
+  --d-spark: 232 179 74;
+}
+[data-demo="salon"]      { --d-ink: 43 29 20;  --d-paper: 246 239 231; --d-brand: 139 94 60; }
+[data-demo="restaurant"] { --d-ink: 42 23 16;  --d-paper: 244 230 220; --d-brand: 124 45 18; }
+[data-demo="cleaning"]   { --d-ink: 11 46 54;  --d-paper: 230 244 247; --d-brand: 14 116 144; }
+:is([data-theme="midnight"], [data-theme="dark"], [data-theme="aurora"]) [data-demo="salon"]      { --d-ink: 246 239 231; --d-paper: 30 22 16; --d-brand: 192 149 113; }
+:is([data-theme="midnight"], [data-theme="dark"], [data-theme="aurora"]) [data-demo="restaurant"] { --d-ink: 244 230 220; --d-paper: 26 15 10; --d-brand: 224 128 90; }
+:is([data-theme="midnight"], [data-theme="dark"], [data-theme="aurora"]) [data-demo="cleaning"]   { --d-ink: 230 244 247; --d-paper: 8 25 29;  --d-brand: 56 189 214; }
+
+/* ===== Form controls follow the theme ===== */
+:root { color-scheme: light; }
+:is([data-theme="midnight"], [data-theme="dark"], [data-theme="aurora"]) { color-scheme: dark; }
+
+[data-demo] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-demo] select,
+[data-demo] textarea,
+.field {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--d-ink, var(--savanna)));
+  border: 1px solid rgb(var(--d-ink, var(--savanna)) / 0.2);
+}
+.field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: rgb(var(--savanna));
+  border-color: rgb(var(--savanna) / 0.2);
+}
+[data-demo] input:focus,
+[data-demo] select:focus,
+[data-demo] textarea:focus,
+.field:focus {
+  outline: none;
+  border-color: rgb(var(--gold));
+  box-shadow: 0 0 0 3px rgb(var(--gold) / 0.25);
+}
+[data-demo] ::placeholder,
+.field::placeholder {
+  color: rgb(var(--d-ink, var(--savanna)) / 0.45);
+}
+[data-demo] select option,
+.field option {
+  background-color: rgb(var(--surface));
+  color: rgb(var(--d-ink, var(--savanna)));
+}
+[data-demo] input:disabled,
+[data-demo] select:disabled,
+.field:disabled {
+  opacity: 0.6;
+}
+/* browser autofill paints its own bg: neutralise it */
+[data-demo] input:-webkit-autofill,
+.field:-webkit-autofill {
+  -webkit-text-fill-color: rgb(var(--d-ink, var(--savanna)));
+  -webkit-box-shadow: 0 0 0 1000px rgb(var(--surface)) inset;
+}
+[data-demo] input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.7;
 }

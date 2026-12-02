@@ -11,7 +11,11 @@ const config: Config = {
         clay: 'rgb(var(--clay) / <alpha-value>)',
         forest: 'rgb(var(--forest) / <alpha-value>)',
         stone: 'rgb(var(--stone) / <alpha-value>)',
-        surface: 'rgb(var(--surface) / <alpha-value>)'
+        surface: 'rgb(var(--surface) / <alpha-value>)',
+        ink: 'rgb(var(--d-ink) / <alpha-value>)',
+        paper: 'rgb(var(--d-paper) / <alpha-value>)',
+        brand: 'rgb(var(--d-brand) / <alpha-value>)',
+        spark: 'rgb(var(--d-spark) / <alpha-value>)',
       },
       fontFamily: {
         display: ['var(--font-instrument)', 'Georgia', 'serif'],

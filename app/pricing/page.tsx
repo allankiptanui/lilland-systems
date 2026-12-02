@@ -46,7 +46,7 @@ export default function PricingPage() {
           Transparent, realistic pricing.
         </h1>
         <p className="mt-5 max-w-2xl text-base text-savanna/70 sm:text-lg">
-          One-time build costs and recurring costs are separated so you know exactly what you're paying for. All prices are indicative and confirmed after a scoping call.
+          One-time build costs and recurring costs are separated so you know exactly what you&apos;re paying for.. All prices are indicative and confirmed after a scoping call.
         </p>
 
         <section className="mt-12 md:mt-16">

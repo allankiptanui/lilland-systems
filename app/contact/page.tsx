@@ -30,10 +30,10 @@ export default function ContactPage() {
           <div>
             <p className="eyebrow">Contact</p>
             <h1 className="mt-4 font-display text-display-lg md:text-display-xl">
-              Let's talk about your business.
+              Let&apos;s talk about your business.
             </h1>
             <p className="mt-5 text-savanna/70">
-              Tell us what you need. We'll reply within one business day with a free mockup or a scoping call.
+              Tell us what you need. We&apos;ll reply within one business day with a free mockup or a scoping call.
             </p>
             <div className="mt-8 space-y-4 text-sm">
               <p>
@@ -56,8 +56,7 @@ export default function ContactPage() {
               <div className="text-center">
                 <h2 className="font-display text-2xl font-semibold">Thanks — message received.</h2>
                 <p className="mt-3 text-sm text-savanna/60">
-                  This is a demo confirmation. In production, your message would reach {site.email} and you'd get a reply within one business day.
-                </p>
+                  In production, your message would reach {site.email} and you&apos;d get a reply within one business day.                </p>
                 <button
                   onClick={() => {
                     setSent(false);

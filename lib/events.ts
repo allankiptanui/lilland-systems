@@ -52,13 +52,14 @@ export function clearEvents() {
   try { localStorage.removeItem(KEY); } catch {}
 }
 
+// Saves a booking / quote / reservation to the database (visible in /admin).
+// Customer details are no longer kept in localStorage.
 export function saveRecord(kind: string, record: Record<string, unknown>) {
-    if (typeof window === 'undefined') return;
-  try {
-    const k = `lilland:${kind}`;
-    const raw = localStorage.getItem(k);
-    const list = raw ? JSON.parse(raw) : [];
-    list.push({ ...record, ts: Date.now() });
-    localStorage.setItem(k, JSON.stringify(list.slice(-500)));
-  } catch {}
+  if (typeof window === 'undefined') return;
+  fetch('/api/records', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ kind, data: record }),
+    keepalive: true
+  }).catch(() => {});
 }

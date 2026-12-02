@@ -198,7 +198,7 @@ export default function HomePage() {
             <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-[280px] w-[280px] rounded-full bg-bone/20 blur-3xl" />
             <p className="eyebrow text-savanna/60">Ready when you are</p>
             <h2 className="mt-3 max-w-2xl font-display text-display-lg text-savanna">
-              Let's build the digital system your business deserves.
+              Let&apos;s build the digital system your business deserves.
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary">Start a project <Zap size={16} /></Link>
